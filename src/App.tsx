@@ -81,6 +81,8 @@ export default function App() {
             <Suspense fallback={<div className="scene-fallback"><Scissors size={80} strokeWidth={0.7} /></div>}>
               <ScissorScene />
             </Suspense>
+            <div className="hero-spec-card hero-spec-card-top"><span>01 / TÉCNICA</span><strong>Precisão em cada movimento</strong></div>
+            <div className="hero-spec-card hero-spec-card-bottom"><span>02 / IDENTIDADE</span><strong>Personalidade nos detalhes</strong></div>
             <div className="hero-art-caption"><span>FIG. 01</span><span>FERRAMENTAS DE PRECISÃO</span></div>
           </motion.div>
           <a className="scroll-indicator" href="#servicos"><span>SCROLL PARA EXPLORAR</span><ArrowDown size={15} /></a>
@@ -89,7 +91,11 @@ export default function App() {
 
         <section className="intro-strip">
           <p>O SEU ESTILO, <em>SEM ATALHOS.</em></p>
-          <span>PRECISÃO · CUIDADO · PERSONALIDADE</span>
+          <div className="intro-pillars" aria-label="Valores da experiência">
+            <span><i>01</i><b>PRECISÃO</b></span>
+            <span><i>02</i><b>CUIDADO</b></span>
+            <span><i>03</i><b>PERSONALIDADE</b></span>
+          </div>
         </section>
 
         <section className="services-section section-pad" id="servicos">
