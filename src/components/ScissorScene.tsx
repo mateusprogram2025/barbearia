@@ -1,6 +1,6 @@
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Float, Environment } from '@react-three/drei';
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Scissors as ScissorsIcon } from 'lucide-react';
 import * as THREE from 'three';
 
@@ -26,12 +26,25 @@ function Blade({ flip = false }: { flip?: boolean }) {
 
 function Scissors() {
   const [hovered, setHovered] = useState(false);
+  const groupRef = useRef<THREE.Group>(null);
+
+  useFrame(({ pointer }, delta) => {
+    const group = groupRef.current;
+    if (!group) return;
+
+    const targetScale = hovered ? 1.045 : 1;
+    group.scale.setScalar(THREE.MathUtils.damp(group.scale.x, targetScale, 7, delta));
+    group.rotation.y = THREE.MathUtils.damp(group.rotation.y, -0.18 + pointer.x * 0.15, 3.5, delta);
+    group.rotation.x = THREE.MathUtils.damp(group.rotation.x, 0.13 - pointer.y * 0.09, 3.5, delta);
+    group.rotation.z = THREE.MathUtils.damp(group.rotation.z, -0.16 + pointer.x * 0.035, 3.5, delta);
+  });
+
   const steel = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#aeb5bb', metalness: 0.92, roughness: 0.2, clearcoat: 1 }), []);
   const darkSteel = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#303438', metalness: 0.86, roughness: 0.28 }), []);
 
   return (
     <group
-      scale={hovered ? 1.04 : 1}
+      ref={groupRef}
       rotation={[0.13, -0.18, -0.16]}
       onPointerOver={() => setHovered(true)}
       onPointerOut={() => setHovered(false)}
